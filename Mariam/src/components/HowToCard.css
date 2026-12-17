@@ -1,0 +1,55 @@
+.howto-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9998;
+}
+
+.howto-card {
+  background: #151b25;
+  color: #e8edf4;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  border: 1px solid #263443;
+  border-radius: 14px;
+}
+
+.howto-label {
+  color: #1fc6ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.howto-card h2 {
+  margin-top: 12px;
+}
+
+.howto-card p,
+.howto-card li {
+  color: #aab6c5;
+  line-height: 1.7;
+}
+
+.howto-card h3 {
+  color: #1fc6ff;
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+.howto-card button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 18px;
+  background: #1fc6ff;
+  color: #0e131b;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
