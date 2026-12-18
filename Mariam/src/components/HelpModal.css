@@ -1,0 +1,125 @@
+.help-button {
+  background: #151b25;
+  color: #1fc6ff;
+  border: 1px solid #263443;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.help-button:hover {
+  background: #202b39;
+  border-color: #1fc6ff;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.help-modal {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #151b25;
+  color: #e8edf4;
+  border: 1px solid #263443;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-label {
+  color: #1fc6ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.modal-header h2 {
+  margin-top: 8px;
+  font-size: 25px;
+}
+
+.close-button {
+  background: transparent;
+  color: #e8edf4;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.about-description {
+  color: #aab6c5;
+  line-height: 1.7;
+  margin: 18px 0 25px;
+}
+
+.section-heading {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tool-item {
+  background: #0e131b;
+  border: 1px solid #263443;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.tool-item h4 {
+  color: #1fc6ff;
+  margin-bottom: 7px;
+}
+
+.tool-item p {
+  color: #aab6c5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #263443;
+  margin-top: 25px;
+  padding-top: 15px;
+  color: #8794a5;
+  font-size: 11px;
+}
+
+@media (max-width: 500px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .help-modal {
+    padding: 20px;
+  }
+}

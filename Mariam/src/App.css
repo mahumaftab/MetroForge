@@ -1,0 +1,40 @@
+.metroforge-test {
+  min-height: 100vh;
+  padding: 35px;
+  background: var(--background);
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  color: #1fc6ff;
+  font-size: 30px;
+  margin: 0;
+}
+
+.app-header p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.app-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .metroforge-test {
+    padding: 18px;
+  }
+}
