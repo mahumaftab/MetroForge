@@ -2,6 +2,9 @@ import { AreaControls } from "./AreaControls";
 import { LayerPanel } from "./LayerPanel";
 import { ModuleRail } from "./ModuleRail";
 import { ModulePanel } from "./ModulePanel";
+import { ThemeToggle } from "../components/ThemeToggle";
+import { HelpModal } from "../components/HelpModal";
+import { AccountControl } from "../components/auth/AccountControl";
 
 function Logo() {
   return (
@@ -36,6 +39,13 @@ export function Sidebar() {
           </div>
           <div className="brand-sub">CITY-SCALE DIGITAL TWIN</div>
         </div>
+      </div>
+
+      <AccountControl />
+
+      <div className="sidebar-tools">
+        <ThemeToggle />
+        <HelpModal />
       </div>
 
       <div className="sidebar-scroll">

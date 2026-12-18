@@ -7,7 +7,7 @@ points.
 
 | Member | Folder | Area | Does | Status |
 |---|---|---|---|---|
-| **Abdul Rafay** | `Rafay/` | 🧩 Lead + 3D / simulation core (the hard part) | §4.2 Spatial · §4.3 3D · §4.6 Flood · §4.7 Sun · §4.4 Pedestrian · §4.5 Traffic · §4.8 Evacuation · §4.9 Scenario · §4.10 Timeline · §4.11 Validation | ✅ Built |
+| **Abdul Rafay** | `Rafay/` | 🧩 Lead + 3D / simulation core (the hard part) | §4.2 Spatial · §4.3 3D · §4.7 Sun (now) → §4.6 Flood · §4.4/§4.5/§4.8 Mobility · §4.9 Scenario · §4.10 Timeline · §4.11 Validation (next) | 🟡 50% built |
 | **Umama Saif** | `Umama/` | 🗄️ Backend — login & roles | §4.1 User Management | ⬜ From scratch |
 | **Mahum Aftab** | `Mahum/` | 🗄️ Backend — database & API | §4.12 Public API + database | ⬜ From scratch |
 | **Mariam Fatima** | `Mariam/` | 🎨 Frontend — easy UI | Help & Info / UI polish | ⬜ From scratch |
@@ -20,19 +20,21 @@ integrity) are cross-cutting and followed by everyone.
 
 ---
 
-## ✅ Abdul Rafay — Lead + 3D / simulation core (`Rafay/`, built)
+## 🧩 Abdul Rafay — Lead + 3D / simulation core (`Rafay/`)
 
-The foundation every other part renders into — and all the heavy simulation.
+The foundation every other part renders into, plus the simulations on top of it.
 
+**Built now (50% milestone):**
 - **§4.2 Spatial Data** — live OpenStreetMap import via Overpass, geocoding,
-  projection to local meters, feature classification & height estimation.
+  projection to local metres, feature classification & height estimation.
 - **§4.3 3D Visualization** — buildings extruded from real footprints/heights,
   roads, water & parks; orbit/pan/zoom; click-to-inspect; layer toggles.
 - **§4.7 Sun & Shadow** — real solar position drives a shadow-casting light.
-- **§4.6 Flood & Drainage** — real DEM elevation, water-level model for low-lying,
-  flood-prone areas.
-- **§4.4 / §4.5 / §4.8 Mobility** — pedestrian, traffic & evacuation agent
-  simulations (shared routing engine, Dijkstra + multi-source Dijkstra).
+
+**Next phase (final 100%):**
+- **§4.6 Flood & Drainage** — real DEM elevation + water-level model.
+- **§4.4 / §4.5 / §4.8 Mobility** — pedestrian, traffic & evacuation simulations
+  (routing engine, Dijkstra + multi-source Dijkstra).
 - **§4.9 / §4.10 / §4.11 Analysis** — scenarios (close roads / remove buildings),
   the playback timeline, and validation (simulated vs observed, MAE/RMSE).
 
@@ -78,16 +80,15 @@ part in their own folder, and it is integrated into the app in a later step.
 ```
 Rafay/src/
   config/   presets.ts (areas)       modules.ts (module registry)
-  lib/      geo · sun · overpass · buildCity · terrain      (data + math)
-  sim/      graph · simulation · flood                      (engines)
+  lib/      geo · sun · overpass · buildCity                (data + math)
   scene/    *.tsx — Three.js / react-three-fiber            (3D viewport)
   ui/       *.tsx — dashboard panels & overlays             (controls)
   store/    useStore.ts — Zustand (single source of truth)
 ```
 
-State flows one way: **UI panels → store actions → engines → store →
-scene/overlays**. A new module adds (1) an entry in `config/modules.ts`, (2) a
-panel in `ui/`, and (3) optionally a scene component reading from the store.
+State flows one way: **UI panels → store actions → scene/overlays**. A new module
+adds (1) an entry in `config/modules.ts`, (2) a panel in `ui/`, and (3) optionally
+a scene component reading from the store.
 
 ## Run
 

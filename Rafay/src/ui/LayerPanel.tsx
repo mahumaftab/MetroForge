@@ -18,6 +18,7 @@ const LAYERS: LayerDef[] = [
     name: "Solar access (est.)",
     swatch: "linear-gradient(90deg,#27368a,#8fcb4f,#f7e63c)",
   },
+  { key: "labels", name: "Place names", swatch: "linear-gradient(135deg,#e8edf6,#9fd0ef)" },
 ];
 
 export function LayerPanel() {

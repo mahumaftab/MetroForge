@@ -15,16 +15,19 @@ merged later. Rafay's working app is runnable today; the other three start empty
 
 ```
 MetroForge/
-  Rafay/     Working app — 3D city + all simulations (the core).   runnable
-  Umama/     Backend: login, sign-up & user roles.                 empty (from scratch)
-  Mahum/     Backend: database & public APIs.                      empty (from scratch)
-  Mariam/    Frontend: easy UI (help, info, polish).               empty (from scratch)
+  Rafay/     Working app — 3D city + sun/shadow (the core).   runnable
+  Umama/     Backend: login, sign-up & user roles.            empty (from scratch)
+  Mahum/     Backend: database & public APIs.                 empty (from scratch)
+  Mariam/    Frontend: easy UI (help, info, polish).          empty (from scratch)
 ```
 
 See **[TEAM-TASKS.md](./TEAM-TASKS.md)** (simple) and **[MODULES.md](./MODULES.md)**
 (detailed) for who does what.
 
-## Features (in `Rafay/`)
+## Features
+
+> **Current 50% build:** the live 3D city and sun & shadow are working. The
+> simulations, flood, scenarios, timeline and validation come in the next phase.
 
 - 🗺️ **Live 3D city** from OpenStreetMap — buildings extruded by real height/
   level data, roads, water and green space, with orbit/pan/zoom and click-to-
@@ -73,7 +76,8 @@ and all simulation outputs are clearly marked as model estimates.
 
 ## Status
 
-- **Rafay/** — core platform, 3D, sun, flood, and the pedestrian / traffic /
-  evacuation / scenario / timeline / validation modules: implemented and building.
+- **Rafay/ — 50% milestone build:** live 3D city (OpenStreetMap) + sun & shadow,
+  running. Simulations, flood, scenarios, timeline and validation are the next
+  phase.
 - **Umama/**, **Mahum/** and **Mariam/** — empty starting folders; each member
-  builds their part from scratch, to be merged in later.
+  builds their part (auth, database + API, UI) in their own folder.

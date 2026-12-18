@@ -10,16 +10,11 @@ import { Roads } from "./Roads";
 import { Green, Water } from "./Areas";
 import { SunLight } from "./SunLight";
 import { SelectionHighlight } from "./SelectionHighlight";
-import { Agents } from "./Agents";
-import { SimClock } from "./SimClock";
-import { DensityHeatmap } from "./DensityHeatmap";
-import { NetworkOverlay } from "./NetworkOverlay";
-import { Exits } from "./Exits";
-import { FloodLayer } from "./FloodLayer";
+import { Labels } from "./Labels";
 
 function CameraRig() {
   const city = useStore((s) => s.city);
-  const { camera } = useThree();
+  const { camera, gl } = useThree();
   const controls = useRef<OrbitControlsImpl>(null);
   const radius = city?.radius ?? DEFAULT_PRESET.radius;
 
@@ -33,8 +28,14 @@ function CameraRig() {
       controls.current.target.set(0, 0, 0);
       controls.current.update();
     }
-
   }, [city]);
+
+  useEffect(() => {
+    const c = controls.current;
+    if (!c) return;
+    gl.domElement.tabIndex = 0;
+    c.listenToKeyEvents(gl.domElement);
+  }, [gl]);
 
   return (
     <OrbitControls
@@ -42,6 +43,10 @@ function CameraRig() {
       makeDefault
       enableDamping
       dampingFactor={0.08}
+      enablePan
+      screenSpacePanning={false}
+      panSpeed={1.3}
+      keyPanSpeed={60}
       maxPolarAngle={Math.PI * 0.49}
       minDistance={40}
       maxDistance={radius * 4.5}
@@ -66,13 +71,8 @@ export function SceneCanvas() {
       <Water />
       <Roads />
       <Buildings />
-      <FloodLayer />
-      <DensityHeatmap />
-      <NetworkOverlay />
-      <Agents />
-      <Exits />
+      <Labels />
       <SelectionHighlight />
-      <SimClock />
       <CameraRig />
     </Canvas>
   );

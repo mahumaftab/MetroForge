@@ -4,11 +4,15 @@ import type { RGB } from "./geometry";
 const A = new THREE.Color();
 const B = new THREE.Color();
 
+const BLD_STOPS = ["#9a9284", "#c7c2b7", "#e8edf5"];
+
 export function buildingColor(height: number, maxHeight: number): RGB {
-  const t = Math.pow(Math.min(height / Math.max(maxHeight, 1), 1), 0.6);
-  A.set("#b4ada0");
-  B.set("#eceef5");
-  A.lerp(B, t);
+  const t = Math.pow(Math.min(height / Math.max(maxHeight, 1), 1), 0.65);
+  const seg = Math.min(Math.floor(t * 2), 1);
+  const lt = t * 2 - seg;
+  A.set(BLD_STOPS[seg]);
+  B.set(BLD_STOPS[seg + 1]);
+  A.lerp(B, lt);
   return [A.r, A.g, A.b];
 }
 

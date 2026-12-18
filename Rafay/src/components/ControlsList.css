@@ -1,0 +1,74 @@
+.controls-section {
+  margin-top: 24px;
+}
+
+.controls-heading {
+  margin-bottom: 14px;
+}
+
+.controls-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.controls-heading h2 {
+  color: var(--text);
+  margin: 7px 0 4px;
+  font-size: 16px;
+}
+
+.controls-heading p {
+  color: var(--text-dim);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.control-card {
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.control-icon {
+  font-size: 22px;
+}
+
+.control-card h3 {
+  color: var(--accent);
+  margin: 10px 0 7px;
+  font-size: 14px;
+}
+
+.control-card p {
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.55;
+  min-height: 40px;
+  margin: 0;
+}
+
+.control-shortcut {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 9px;
+  background: var(--panel-3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+@media (max-width: 560px) {
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+}

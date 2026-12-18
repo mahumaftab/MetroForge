@@ -30,7 +30,7 @@ export interface OverpassResponse {
 
 function buildQuery(bbox: BBox): string {
   const b = `${bbox.south},${bbox.west},${bbox.north},${bbox.east}`;
-  return `[out:json][timeout:30];
+  return `[out:json][timeout:90];
 (
   way["building"](${b});
   relation["building"]["type"="multipolygon"](${b});

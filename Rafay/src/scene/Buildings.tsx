@@ -11,21 +11,14 @@ export function Buildings() {
   const show = useStore((s) => s.layers.buildings);
   const shadows = useStore((s) => s.layers.shadows);
   const sunExposure = useStore((s) => s.layers.sunExposure);
-  const removed = useStore((s) => s.removedBuildings);
-  const editTool = useStore((s) => s.editTool);
   const setSelection = useStore((s) => s.setSelection);
-  const toggleBuildingRemoval = useStore((s) => s.toggleBuildingRemoval);
 
   const data = useMemo(() => {
     if (!city) return null;
-
-    const visible = removed.size
-      ? city.buildings.filter((b) => !removed.has(b.id))
-      : city.buildings;
+    const visible = city.buildings;
 
     let colorFor: (b: BuildingFeature) => RGB;
     if (sunExposure) {
-
       const sorted = visible.map((b) => b.height).sort((a, b) => a - b);
       const denom = Math.max(sorted.length - 1, 1);
       const rank = (h: number) => {
@@ -44,7 +37,7 @@ export function Buildings() {
     }
 
     return { merged: buildMergedBuildings(visible, colorFor), visible };
-  }, [city, sunExposure, removed]);
+  }, [city, sunExposure]);
 
   if (!city || !show || !data) return null;
 
@@ -54,10 +47,6 @@ export function Buildings() {
     const idx = buildingIndexForTriangle(data.merged.triEnds, e.faceIndex);
     const b = data.visible[idx];
     if (!b) return;
-    if (editTool === "removeBuilding") {
-      toggleBuildingRemoval(b.id);
-      return;
-    }
     setSelection({
       kind: "building",
       id: b.id,

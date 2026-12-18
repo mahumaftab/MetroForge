@@ -5,7 +5,7 @@ their part independently; we merge them later.
 
 | Member | Folder | Role | Their job (simple) |
 |---|---|---|---|
-| **Rafay** | `Rafay/` | 🧩 Lead + 3D | The whole 3D city + all simulations + joining everything (the hard part) |
+| **Rafay** | `Rafay/` | 🧩 Lead + 3D | 3D city + sun/shadow now (50%); simulations, flood, scenarios, timeline, validation next; joins everything |
 | **Umama** | `Umama/` | 🗄️ Backend | Login, sign-up & user roles |
 | **Mahum** | `Mahum/` | 🗄️ Backend | Database + public APIs |
 | **Mariam** | `Mariam/` | 🎨 Frontend | Easy UI (help, info, polish) |
@@ -49,12 +49,16 @@ Simple UI only. No backend, no 3D maths. Build it inside `Mariam/`.
 
 **Stack:** React + CSS
 
-## 🧩 Rafay — Lead + 3D core  (already built, in `Rafay/`)
-The hard part — done, and keeps everything joined together.
+## 🧩 Rafay — Lead + 3D core  (`Rafay/`)
+The hard part, and keeps everything joined together.
 
+**Done now (50% milestone):**
 - 3D city from OpenStreetMap, click-to-inspect, layer toggles
-- Sun & shadows, flood (real elevation data)
+- Sun & shadows (real solar position)
+
+**Next phase (final 100%):**
 - Pedestrian, traffic & evacuation simulations
+- Flood (real elevation data)
 - Scenarios (close roads / remove buildings), timeline, validation
 - Wiring every module + the three teammates' parts together
 

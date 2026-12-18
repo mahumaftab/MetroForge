@@ -1,0 +1,79 @@
+.howto-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 16, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9998;
+}
+
+.howto-card {
+  background: var(--panel);
+  color: var(--text);
+  width: 100%;
+  max-width: 460px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.howto-label {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.howto-card h2 {
+  margin: 10px 0 0;
+  font-size: 21px;
+}
+
+.howto-card p {
+  color: var(--text-dim);
+  line-height: 1.65;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+}
+
+.howto-card h3 {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin: 18px 0 6px;
+}
+
+.howto-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.howto-card li {
+  color: var(--text-dim);
+  line-height: 1.65;
+  margin: 3px 0;
+}
+
+.howto-card button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, var(--accent), #27a6e8);
+  color: #04222e;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.howto-card button:hover {
+  filter: brightness(1.05);
+}

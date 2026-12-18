@@ -14,9 +14,11 @@ export function Water() {
   return (
     <mesh geometry={geometry} receiveShadow>
       <meshStandardMaterial
-        color="#2f6f9f"
-        roughness={0.25}
-        metalness={0.1}
+        color="#245f93"
+        roughness={0.14}
+        metalness={0}
+        transparent
+        opacity={0.9}
         side={THREE.DoubleSide}
       />
     </mesh>
@@ -30,7 +32,7 @@ export function Green() {
   if (!city || !show || !geometry) return null;
   return (
     <mesh geometry={geometry} receiveShadow>
-      <meshStandardMaterial color="#6f9f57" roughness={0.9} metalness={0} side={THREE.DoubleSide} />
+      <meshStandardMaterial color="#5f9a4c" roughness={0.95} metalness={0} side={THREE.DoubleSide} />
     </mesh>
   );
 }

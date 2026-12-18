@@ -1,10 +1,6 @@
 import { useStore } from "../store/useStore";
 import { ModuleHeader } from "./ModuleHeader";
 import { SunPanel } from "./SunPanel";
-import { SimPanel } from "./SimPanel";
-import { ScenarioPanel } from "./ScenarioPanel";
-import { ValidationPanel } from "./ValidationPanel";
-import { FloodPanel } from "./FloodPanel";
 
 function ExplorePanel() {
   return (
@@ -15,9 +11,9 @@ function ExplorePanel() {
         floors and footprint.
       </p>
       <ul className="task-list">
-        <li>Drag to orbit · right-drag to pan · scroll to zoom</li>
+        <li>Rotate: left-drag · Move: right-drag or arrow keys · Zoom: scroll</li>
         <li>Toggle buildings, roads, water &amp; parks in Layers</li>
-        <li>Pick a simulation module to analyse the area</li>
+        <li>Open Sun &amp; Shadow to study daylight and shadows</li>
       </ul>
     </div>
   );
@@ -29,18 +25,6 @@ export function ModulePanel() {
   switch (activeModule) {
     case "sun":
       return <SunPanel />;
-    case "flood":
-      return <FloodPanel />;
-    case "pedestrian":
-      return <SimPanel kind="pedestrian" />;
-    case "traffic":
-      return <SimPanel kind="traffic" />;
-    case "evacuation":
-      return <SimPanel kind="evacuation" />;
-    case "scenario":
-      return <ScenarioPanel />;
-    case "validation":
-      return <ValidationPanel />;
     case "explore":
     default:
       return <ExplorePanel />;

@@ -23,7 +23,7 @@ export function Ground() {
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <planeGeometry args={[size, size]} />
-        <meshStandardMaterial color="#d7d3c9" roughness={1} metalness={0} />
+        <meshStandardMaterial color="#c9c6bd" roughness={1} metalness={0} />
       </mesh>
 
       <lineLoop geometry={boundary}>

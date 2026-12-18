@@ -9,6 +9,21 @@
       content="MetroForge — a city-scale digital twin platform for urban planning and simulation."
     />
     <title>MetroForge — City-Scale Digital Twin</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      // Defaults to dark.
+      (function () {
+        try {
+          var saved = localStorage.getItem("metroforge-theme");
+          document.documentElement.setAttribute(
+            "data-theme",
+            saved === "light" ? "light" : "dark"
+          );
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

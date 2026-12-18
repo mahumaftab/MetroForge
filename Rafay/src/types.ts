@@ -15,7 +15,6 @@ export interface AreaPreset {
   name: string;
   country: string;
   center: LatLon;
-
   radius: number;
 }
 
@@ -23,16 +22,11 @@ export type Vec2 = [number, number];
 
 export interface BuildingFeature {
   id: number;
-
   footprint: Vec2[];
-
   height: number;
-
   base: number;
-
   area: number;
   name?: string;
-
   estimatedHeight: boolean;
   tags: Record<string, string>;
 }
@@ -40,9 +34,7 @@ export interface BuildingFeature {
 export interface RoadFeature {
   id: number;
   path: Vec2[];
-
   width: number;
-
   kind: string;
   name?: string;
   tags: Record<string, string>;
@@ -50,7 +42,6 @@ export interface RoadFeature {
 
 export interface AreaFeature {
   id: number;
-
   polygon: Vec2[];
   kind: "water" | "green";
   name?: string;
@@ -70,14 +61,11 @@ export interface CityModel {
 
 export interface CityStats {
   buildingCount: number;
-
   totalBuildingsFound: number;
   roadCount: number;
   waterCount: number;
   greenCount: number;
-
   buildingsWithRealHeight: number;
-
   maxHeight: number;
 }
 
@@ -88,6 +76,7 @@ export interface LayerState {
   green: boolean;
   shadows: boolean;
   sunExposure: boolean;
+  labels: boolean;
 }
 
 export interface Selection {
@@ -103,14 +92,4 @@ export interface Selection {
 
 export type LoadStatus = "idle" | "loading" | "ready" | "error";
 
-export type ModuleId =
-  | "explore"
-  | "sun"
-  | "pedestrian"
-  | "traffic"
-  | "evacuation"
-  | "scenario"
-  | "validation"
-  | "flood";
-
-export type EditTool = "none" | "closeRoad" | "removeBuilding";
+export type ModuleId = "explore" | "sun";
